@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 10 Héroes | Ranking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-x-container">
+        <div class="x-bar bar-1"></div>
+        <div class="x-bar bar-2"></div>
+    </div>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <img src="image/logo.jpg" alt="ToBeHeroX Logo" class="logo">
+        </div>
+
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#" class="nav-link">Héroes</a></li>
+                <li><a href="#" class="nav-link">Compañías de Héroes</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <a href="#" id="btnLogin" class="btn-login">Iniciar Sesión</a>
+            <a href="#" id="btnRegister" class="btn-register">Registrarse</a>
+            <a href="#" id="btnSubscribe" class="btn-subscribe hidden">Inscribirse</a>
+        </div>
+    </header>
+
+    <main class="heroes-container" id="heroesGrid">
+        <!-- Rank 1: X -->
+        <div class="hero-card" data-rank="1">
+            <div class="hero-image-wrapper">
+                <img src="image/Hero_X.png" alt="Héroe 1: X" class="hero-img">
+            </div>
+            <div class="hero-info">
+                <span>#01</span>
+                <h2>X</h2>
+                <p class="history">Misterioso y poderoso, ocupa la cima del ranking...</p>
+            </div>
+        </div>
+
+        <!-- Rank 2: Queen -->
+        <div class="hero-card" data-rank="2">
+            <div class="hero-image-wrapper">
+                <img src="image/Queen.png" alt="Héroe 2: Queen" class="hero-img">
+            </div>
+            <div class="hero-info">
+                <span>#02</span>
+                <h2>Queen</h2>
+                <p class="history">La reina soberana con habilidades psíquicas inigualables...</p>
+            </div>
+        </div>
+
+        <!-- Rank 3: Dragon Boy -->
+        <div class="hero-card" data-rank="3">
+            <div class="hero-image-wrapper">
+                <img src="image/DragonBoy.png" alt="Héroe 3: Dragon Boy" class="hero-img">
+            </div>
+            <div class="hero-info">
+                <span>#03</span>
+                <h2>Dragon Boy</h2>
+                <p class="history">Poseedor del espíritu del dragón, controla el fuego...</p>
+            </div>
+        </div>
+
+        <!-- Rank 4: Ghostblade -->
+        <div class="hero-card" data-rank="4">
+            <div class="hero-image-wrapper">
+                <img src="image/GhostBlade.png" alt="Héroe 4: Ghostblade" class="hero-img">
+            </div>
+            <div class="hero-info">
+                <span>#04</span>
+                <h2>Ghostblade</h2>
+                <p class="history">Un espadachín fantasma que ataca desde las sombras...</p>
+            </div>
+        </div>
+
+        <!-- Rank 5: The Johnnies -->
+        <div class="hero-card" data-rank="5">
+            <div class="hero-image-wrapper">
+                <img src="image/TheJohnnies.png" alt="Héroe 5: The Johnnies" class="hero-img">
+            </div>
+            <div class="hero-info">
+                <span>#05</span>
+                <h2>The Johnnies</h2>
+                <p class="history">Un dúo dinámico con coordinación perfecta...</p>
+            </div>
+        </div>
+
+        <!-- Rank 6: Loli -->
+        <div class="hero-card" data-rank="6">
+            <div class="hero-image-wrapper">
+                <img src="image/Loli.png" alt="Héroe 6: Loli" class="hero-img">
+            </div>
+            <div class="hero-info">
+                <span>#06</span>
+                <h2>Loli</h2>
+                <p class="history">Pequeña pero destructiva, experta en tecnología...</p>
+            </div>
+        </div>
+
+        <!-- Rank 7: Lucky Cyan -->
+        <div class="hero-card" data-rank="7">
+            <div class="hero-image-wrapper">
+                <img src="image/Lucky_Cyan.png" alt="Héroe 7: Lucky Cyan" class="hero-img">
+            </div>
+            <div class="hero-info">
+                <span>#07</span>
+                <h2>Lucky Cyan</h2>
+                <p class="history">La suerte siempre está de su lado en el campo de batalla...</p>
+            </div>
+        </div>
+
+        <!-- Rank 8: Ahu -->
+        <div class="hero-card" data-rank="8">
+            <div class="hero-image-wrapper">
+                <img src="image/Ahu.png" alt="Héroe 8: Ahu" class="hero-img">
+            </div>
+            <div class="hero-info">
+                <span>#08</span>
+                <h2>Ahu</h2>
+                <p class="history">Un guerrero salvaje con instintos animales...</p>
+            </div>
+        </div>
+
+        <!-- Rank 9: E-Soul -->
+        <div class="hero-card" data-rank="9">
+            <div class="hero-image-wrapper">
+                <img src="image/ESoul.png" alt="Héroe 9: E-Soul" class="hero-img">
+            </div>
+            <div class="hero-info">
+                <span>#09</span>
+                <h2>E-Soul</h2>
+                <p class="history">Maestro de la energía espiritual y el combate astral...</p>
+            </div>
+        </div>
+
+        <!-- Rank 10: Nice -->
+        <div class="hero-card" data-rank="10">
+            <div class="hero-image-wrapper">
+                <img src="image/nice 10.png" alt="Héroe 10: Nice" class="hero-img">
+            </div>
+            <div class="hero-info">
+                <span>#10</span>
+                <h2>Nice</h2>
+                <p class="history">Un héroe carismático con un estilo único...</p>
+            </div>
+        </div>
+    </main>
+
+    <div id="videoOverlay" class="video-overlay hidden">
+        <div class="tech-transition"></div>
+        <div id="player"></div>
+        <div class="mouse-tracker-layer"></div>
+        <div class="video-scanline"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

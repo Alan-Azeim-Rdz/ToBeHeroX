@@ -1,0 +1,500 @@
+:root {
+    /* Updated Colors for Light/Silver Theme */
+    --primary-color: #ff2a2a;
+    /* Vibrant Red */
+    --secondary-color: #a0a0a0;
+    /* Silver/Gray */
+    --bg-color: #f4f4f4;
+    /* Light Gray/White Background */
+    --card-bg: #000000;
+    /* Distinct Black Card */
+    --text-color: #333;
+    /* Dark text for body */
+    --accent-glow: rgba(255, 42, 42, 0.6);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Background "X" Container */
+.background-x-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0.2;
+    /* Subtle background presence */
+}
+
+.x-bar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120%;
+    /* Longer than screen diagonal */
+    height: 15vh;
+    /* Thick bars */
+    background: #fff;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* The Flowing Red Margin Effect */
+.x-bar::before,
+.x-bar::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    /* Increased margin thickness */
+    background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+    background-size: 200% 100%;
+    animation: flowBorder 2s linear infinite;
+    box-shadow: 0 0 15px var(--primary-color);
+    /* Add glow */
+}
+
+.x-bar::before {
+    top: 0;
+}
+
+.x-bar::after {
+    bottom: 0;
+}
+
+@keyframes flowBorder {
+    0% {
+        background-position: 100% 0;
+    }
+
+    100% {
+        background-position: -100% 0;
+    }
+}
+
+.bar-1 {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.bar-2 {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+
+
+/* HEADER STYLES */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    background-color: #000;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid transparent;
+    /* Base border */
+    animation: bloodyBorder 2s infinite ease-in-out;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes bloodyBorder {
+
+    0%,
+    100% {
+        border-bottom-color: rgba(255, 42, 42, 0.3);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.8), 0 2px 5px rgba(255, 42, 42, 0.1);
+    }
+
+    50% {
+        border-bottom-color: rgba(255, 42, 42, 1);
+        box-shadow: 0 5px 30px rgba(0, 0, 0, 0.9), 0 2px 15px rgba(255, 42, 42, 0.6);
+    }
+}
+
+.logo-container .logo {
+    height: 60px;
+    width: auto;
+    filter: drop-shadow(0 0 5px var(--primary-color));
+    transition: transform 0.3s ease;
+}
+
+.logo-container .logo:hover {
+    transform: scale(1.05);
+}
+
+/* NAVIGATION */
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 30px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+    text-shadow: 0 0 10px rgba(255, 42, 42, 0.5);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* HEADER BUTTONS */
+.header-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.btn-login,
+.btn-register,
+.btn-subscribe {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.btn-login {
+    color: #ccc;
+}
+
+.btn-login:hover {
+    color: #fff;
+}
+
+.btn-register {
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-register:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background: rgba(255, 42, 42, 0.1);
+}
+
+.btn-subscribe {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 0 10px rgba(255, 42, 42, 0.4);
+}
+
+.btn-subscribe:hover {
+    background-color: #d00000;
+    box-shadow: 0 0 20px rgba(255, 42, 42, 0.8);
+    transform: translateY(-2px);
+}
+
+
+/* Grid de Héroes - Rhomboid Layout */
+/* Grid de Héroes - Rhomboid Layout */
+.heroes-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    gap: 0;
+    /* Tight gap for X pattern */
+    padding: 80px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    perspective: 1000px;
+}
+
+/* Logic: 
+   1. Default: All colored.
+   2. Container Hover: All grayscale/dimmed.
+   3. Specific Card Hover: Full color/opaque.
+*/
+
+/* Default State */
+.hero-card {
+    position: relative;
+    width: 18%;
+    /* Fits 5 */
+    height: 500px;
+    /* Tall and slender */
+    background: #000;
+    /* Distinct Black Card */
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: pointer;
+    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2);
+
+    /* THE RHOMBOID SHAPE */
+    transform: skewX(-20deg);
+    border-right: 3px solid rgba(255, 255, 255, 0.1);
+    border-left: none;
+    margin: 0 -8px;
+    /* Negative margin to squeeze them together */
+    filter: grayscale(0%);
+    /* Default Full Color */
+}
+
+/* Force 5 items per row if needed */
+.hero-card:nth-child(n) {
+    margin-right: -8px;
+}
+
+/* Un-skew content inside */
+.hero-image-wrapper,
+.hero-info {
+    transform: skewX(20deg);
+}
+
+.hero-image-wrapper {
+    position: absolute;
+    top: 0;
+    left: -25%;
+    width: 150%;
+    height: 100%;
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: all 0.5s ease;
+    filter: grayscale(0%) contrast(1);
+    /* Default Full Color */
+    opacity: 1;
+}
+
+/* Container Hover Effect: Dim everything ONLY when a card is actually hovered */
+.heroes-container:has(.hero-card:hover) .hero-card:not(:hover) {
+    filter: grayscale(100%);
+    opacity: 0.5;
+}
+
+/* Specific Card Hover Effect: Restore color to THIS card */
+.heroes-container .hero-card:hover {
+    width: 28%;
+    /* Expand significantly */
+    z-index: 100;
+    margin: 0 10px;
+    /* Push neighbors away slightly */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    background: #000;
+    border-right: 3px solid var(--primary-color);
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+.hero-card:hover .hero-img {
+    transform: scale(1.1);
+    filter: grayscale(0%) contrast(1);
+    /* Full color */
+    opacity: 1;
+}
+
+/* Hero Info - Hidden by default, shown on hover */
+/* Hero Info Styles */
+.hero-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 30px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.6) 40%, transparent 100%);
+    opacity: 0;
+    transition: all 0.4s ease 0.1s;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    box-sizing: border-box;
+}
+
+.hero-card:hover .hero-info {
+    opacity: 1;
+    transform: none;
+    /* Reset transform as parent handles skew */
+}
+
+/* Rank Number styling */
+.hero-info span {
+    font-size: 5rem;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--primary-color);
+    position: absolute;
+    bottom: 120px;
+    left: 20px;
+    font-style: italic;
+    line-height: 1;
+    z-index: 1;
+}
+
+/* Hero Info Badge (Ranking No.) - optional small text above number */
+.hero-info::before {
+    content: 'RANKING No.';
+    position: absolute;
+    bottom: 190px;
+    left: 20px;
+    background: black;
+    color: white;
+    font-size: 0.6rem;
+    padding: 2px 5px;
+    font-weight: bold;
+    transform: skewX(20deg);
+    /* Counter skew manual if needed, but info is already unskewed */
+}
+
+.hero-info h2 {
+    font-size: 2.5rem;
+    margin: 0;
+    text-transform: uppercase;
+    color: #fff;
+    font-style: italic;
+    font-weight: 800;
+    z-index: 2;
+    text-shadow: 2px 2px 0px var(--primary-color);
+}
+
+.history {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #ddd;
+    margin-top: 10px;
+    max-width: 80%;
+    display: block;
+    /* Always assume layout space for it in expanded view */
+}
+
+/* Stats */
+.hero-stats {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    border-top: 1px solid var(--secondary-color);
+    padding-top: 10px;
+    width: 100%;
+}
+
+.stat-item {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    background: var(--bg-color);
+    /* Light bg for tags */
+    color: black;
+    font-weight: bold;
+    text-transform: uppercase;
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+    /* Slanted tags */
+    border: none;
+    border-radius: 0;
+}
+
+
+
+/* Specific adjustment for the "X" gap or spacing 
+   Rank 1-5 (Top Row)
+   Rank 6-10 (Bottom Row) 
+*/
+/* Add a margin to the 6th item to break into next line if flex-wrap doesn't catch it exactly, 
+   but width calc should handle it. 
+*/
+
+/* Video Overlay & Transición Tecnológica */
+/* Video Overlay & Transición Tecnológica */
+.video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    background: black;
+    /* Always black background for the "darkness" */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 2s ease, visibility 2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Video container to fade in AFTER darkness */
+#player {
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 2s ease;
+    /* Smooth fade in for video */
+}
+
+.video-overlay.video-playing #player {
+    opacity: 1;
+}
+
+/* Efecto de glitch/transición (Optionally keep or remove, user asked for "darkness") */
+.tech-transition {
+    display: none;
+    /* Removing glitch for now to focus on pure darkness transition */
+}
+
+/* Layer to capture mouse events on top of the iframe */
+.mouse-tracker-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2000;
+    /* Higher than player */
+    background: transparent;
+}
+
+.hidden {
+    display: none !important;
+}
